@@ -11,14 +11,14 @@ var hitbox_offset: Vector2
 
 func _ready() -> void:
 	hitbox_offset = hitbox.position
+	hitbox.monitoring = false
 	
 func _physics_process(_collidelta: float) -> void:
-	hitbox.monitoring = false
 	if Input.is_action_just_pressed("attack") and not is_attacking:
 		attack()
 		
-		process_movement()
-		move_and_slide()
+	process_movement()
+	move_and_slide()
 
 # Movement & Animation
 func process_movement() -> void:
@@ -70,6 +70,7 @@ func attack() -> void:
 func _on_animated_sprite_2d_animation_finished() -> void: 
 	if is_attacking:
 		is_attacking = false
+		hitbox.monitoring = false
 	
 func update_hitbox_offset() -> void:
 	var x := hitbox_offset.x

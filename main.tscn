@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://b0edelq78t3rx"]
 
 [ext_resource type="PackedScene" uid="uid://bo4opnevbgyhh" path="res://Scenes/player.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://dncl25oqiojvi" path="res://Screenshot 2026-12-04 at 11.27.26 AM.png" id="2_0xm2m"]
 
 [node name="Main" type="Node2D" unique_id=572386502]
 
 [node name="Player" parent="." unique_id=1137762709 instance=ExtResource("1_ig7tw")]
 position = Vector2(624, 223)
+
+[node name="Test Block" type="Sprite2D" parent="." unique_id=886694440]
+position = Vector2(-10, -10)
+scale = Vector2(5, 5)
+texture = ExtResource("2_0xm2m")
